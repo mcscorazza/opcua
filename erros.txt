@@ -1,0 +1,46 @@
+PS C:\dev\opcua> python .\main.py
+Traceback (most recent call last):
+  File "C:\dev\opcua\main.py", line 38, in <module>
+    asyncio.run(main())
+  File "C:\Users\429411\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\429411\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\429411\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\dev\opcua\main.py", line 29, in main
+    async with Client(url=OPC_URL) as client:
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\429411\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncua\client\client.py", line 159, in __aenter__
+    await self.connect()
+  File "C:\Users\429411\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncua\client\client.py", line 457, in connect
+    await self._connect_sequence()
+  File "C:\Users\429411\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncua\client\client.py", line 469, in _connect_sequence
+    await self.connect_socket()
+  File "C:\Users\429411\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncua\client\client.py", line 647, in connect_socket
+    await self.uaclient.connect_socket(self.server_url.hostname, self.server_url.port)
+  File "C:\Users\429411\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncua\client\ua_client.py", line 543, in connect_socket
+    await asyncio.wait_for(
+  File "C:\Users\429411\AppData\Local\Programs\Python\Python312\Lib\asyncio\tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "C:\Users\429411\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 1132, in create_connection
+    raise exceptions[0]
+  File "C:\Users\429411\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 1107, in create_connection
+    sock = await self._connect_sock(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\429411\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 1010, in _connect_sock
+    await self.sock_connect(sock, address)
+  File "C:\Users\429411\AppData\Local\Programs\Python\Python312\Lib\asyncio\proactor_events.py", line 729, in sock_connect
+    return await self._proactor.connect(sock, address)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\429411\AppData\Local\Programs\Python\Python312\Lib\asyncio\windows_events.py", line 803, in _poll
+    value = callback(transferred, key, ov)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\429411\AppData\Local\Programs\Python\Python312\Lib\asyncio\windows_events.py", line 599, in finish_connect
+    ov.getresult()
+ConnectionRefusedError: [WinError 1225] O computador remoto recusou a conexão de rede
+PS C:\dev\opcua>
